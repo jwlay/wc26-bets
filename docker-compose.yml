@@ -1,0 +1,18 @@
+services:
+  wc26:
+    build: .
+    container_name: wc26-bets
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - wc26-data:/data
+    environment:
+      # Optional: free API key from https://www.football-data.org/client/register
+      # enables auto-sync of real results. Leave empty to enter results manually.
+      - FOOTBALL_DATA_API_KEY=${FOOTBALL_DATA_API_KEY:-}
+      # How often to auto-sync (hours). Only active when the key is set.
+      - AUTO_SYNC_HOURS=${AUTO_SYNC_HOURS:-6}
+
+volumes:
+  wc26-data:
